@@ -1,0 +1,33 @@
+services:
+  mqtt:
+    # 国内拉不下来时换成镜像源，例如 docker.m.daocloud.io/library/eclipse-mosquitto:2
+    image: eclipse-mosquitto:2
+    container_name: airdeck-mqtt
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/passwd:/mosquitto/config/passwd:ro
+      - ./data/mqtt:/mosquitto/data
+
+  web:
+    image: python:3.12-slim
+    container_name: airdeck-web
+    restart: unless-stopped
+    command: ["python", "-u", "/app/server.py"]
+    ports:
+      - "8420:8420"
+    environment:
+      TZ: Asia/Shanghai
+      MQTT_HOST: mqtt
+      MQTT_PORT: "1883"
+      MQTT_USER: airdeck
+      MQTT_PASS: ${MQTT_PASS:?请先复制 .env.example 为 .env 并设置 MQTT_PASS}
+      DB_PATH: /data/history.sqlite
+    volumes:
+      - ./server.py:/app/server.py:ro
+      - ./static:/app/static:ro
+      - ./data:/data
+    depends_on:
+      - mqtt

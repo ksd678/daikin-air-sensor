@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# 本地配置与密钥
+.env
+**/.env
+**/app_config.h
+gateway/mosquitto/passwd
+
+# 运行时数据 / 构建产物
+gateway/data/
+**/*.sqlite
+**/*.sqlite-*
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/dist/*.bin
+mac/AirDeck.app/
+mac/dist/
+dist/
+__pycache__/
+*.log

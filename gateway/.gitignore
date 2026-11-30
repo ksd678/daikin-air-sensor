@@ -1,0 +1,6 @@
+.env
+data/
+mosquitto/passwd
+__pycache__/
+*.sqlite
+*.sqlite-*

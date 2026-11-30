@@ -1,0 +1,11 @@
+# ESP-IDF 构建产物
+build/
+sdkconfig
+sdkconfig.old
+dist/*.bin
+
+# managed_components 由组件管理器生成（本工程不依赖外部组件）
+managed_components/
+dependencies.lock
+# 本地真实配置（含 WiFi/MQTT 密码），不要提交
+app_config.h
